@@ -140,7 +140,7 @@ export function OpeningEntrance({
         <div className="pointer-events-none absolute inset-0 z-[5]">
           <GlacierAtmosphere
             showPortalSculpture
-            portalCenterY={0.36}
+            portalCenterY={0.43}
             snowCount={84}
             tone="dark"
           />
