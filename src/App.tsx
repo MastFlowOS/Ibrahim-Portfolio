@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { ProjectItem } from '@/config/projects';
@@ -18,26 +18,35 @@ import {
 } from '@/components/ProjectDetailModal';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function App() {
   const [activeChapterId, setActiveChapterId] = useState('entrance');
   const [isLightSurface, setIsLightSurface] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const [entranceReady, setEntranceReady] = useState(false);
   const [modalProject, setModalProject] = useState<ProjectItem | null>(null);
   const [modalMode, setModalMode] = useState<ProjectModalMode>('details');
 
-  // Track global scroll progress & active exhibition room/surface tone
+  // Track global scroll progress via direct DOM transform (zero React re-renders during scroll)
   useEffect(() => {
+    let raf = 0;
     const updateProgress = () => {
+      raf = 0;
+      if (!progressBarRef.current) return;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(max > 0 ? window.scrollY / max : 0);
+      const ratio = max > 0 ? Math.max(0.015, Math.min(1, window.scrollY / max)) : 0.015;
+      progressBarRef.current.style.transform = `scaleX(${ratio})`;
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateProgress);
     };
 
     updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
 
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>('[data-chapter]')
@@ -71,8 +80,9 @@ export function App() {
     }
 
     return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       observer.disconnect();
     };
   }, []);
@@ -114,7 +124,7 @@ export function App() {
       <ExhibitionChrome
         activeChapterId={activeChapterId}
         isLightSurface={isLightSurface}
-        scrollProgress={scrollProgress}
+        progressBarRef={progressBarRef}
         onJumpTo={jumpToSection}
       />
 

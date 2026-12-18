@@ -5,14 +5,14 @@ import { CHAPTERS, STUDIO } from '@/config/studio';
 interface ExhibitionChromeProps {
   activeChapterId: string;
   isLightSurface: boolean;
-  scrollProgress: number;
+  progressBarRef: React.RefObject<HTMLDivElement | null>;
   onJumpTo: (sectionId: string) => void;
 }
 
 export function ExhibitionChrome({
   activeChapterId,
   isLightSurface,
-  scrollProgress,
+  progressBarRef,
   onJumpTo,
 }: ExhibitionChromeProps) {
   const [indexOpen, setIndexOpen] = useState(false);
@@ -45,8 +45,9 @@ export function ExhibitionChrome({
         className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-transparent"
       >
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#7BD3FA] via-[#FFFFFF] to-[#C8A96A] transition-transform duration-150 ease-out"
-          style={{ transform: `scaleX(${Math.max(0.015, Math.min(1, scrollProgress))})` }}
+          ref={progressBarRef}
+          className="h-full origin-left bg-gradient-to-r from-[#7BD3FA] via-[#FFFFFF] to-[#C8A96A] will-change-transform"
+          style={{ transform: 'scaleX(0.015)' }}
         />
       </div>
 
@@ -134,10 +135,10 @@ export function ExhibitionChrome({
             data-cursor="INDEX"
             aria-expanded={indexOpen}
             aria-controls="exhibition-index-drawer"
-            className={`group flex min-h-[44px] items-center gap-3 border px-3.5 py-2 backdrop-blur-md transition-all duration-300 sm:px-4 ${
+            className={`group flex min-h-[44px] items-center gap-3 border px-3.5 py-2 transition-all duration-300 sm:px-4 lg:backdrop-blur-md ${
               isLightSurface
-                ? 'border-[#0B223D]/22 bg-white/75 text-[#0B223D] hover:border-[#0B223D] hover:bg-[#0B223D] hover:text-white'
-                : 'border-[#B8E6FF]/25 bg-[#04152D]/55 text-[#F5F9FC] hover:border-[#7BD3FA] hover:text-[#7BD3FA]'
+                ? 'border-[#0B223D]/22 bg-white/92 text-[#0B223D] hover:border-[#0B223D] hover:bg-[#0B223D] hover:text-white lg:bg-white/75'
+                : 'border-[#B8E6FF]/25 bg-[#04152D]/88 text-[#F5F9FC] hover:border-[#7BD3FA] hover:text-[#7BD3FA] lg:bg-[#04152D]/55'
             }`}
           >
             <span className="font-mono text-[10px] font-medium tracking-[0.24em] uppercase">

@@ -147,35 +147,35 @@ export function OpeningEntrance({
             className="nf-glacier-stage-img h-full w-full object-cover object-[50%_46%]"
           />
 
-          {/* Subtle luminous glacier-blue aurora sheen */}
-          <div className="nf-aurora-drift absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(130,214,255,0.22),transparent_56%)]" />
+          {/* Subtle luminous glacier-blue aurora sheen (desktop only to keep mobile 60fps) */}
+          <div className="nf-aurora-drift hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(130,214,255,0.22),transparent_56%)]" />
 
           {/* Clean top and bottom readability scrims — keeps the central ice portal luminous & unobstructed */}
-          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#031024]/82 via-[#031024]/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#031024] via-[#04162E]/78 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#031024]/85 via-[#031024]/40 to-transparent lg:h-44" />
+          <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#031024] via-[#04162E]/90 to-transparent lg:h-[56%] lg:via-[#04162E]/78" />
         </div>
 
         {/* Live Interactive 3D Particle Sculpture Inside the Portal + Drifting Arctic Snow */}
         <div className="pointer-events-none absolute inset-0 z-[5]">
           <GlacierAtmosphere
             showPortalSculpture
-            portalCenterY={0.44}
+            portalCenterY={0.36}
             snowCount={84}
             tone="dark"
           />
         </div>
 
-        {/* Subtle grain overlay */}
+        {/* Subtle grain overlay (desktop only) */}
         <div aria-hidden="true" className="nf-grain pointer-events-none absolute inset-0 z-[6]" />
 
         {/* Top Exhibition Coordinate Strip */}
-        <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 pt-22 sm:px-8 sm:pt-24">
+        <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 pt-20 sm:px-8 sm:pt-24">
           <div
-            className={`flex items-center justify-between gap-4 pb-3 ${
+            className={`flex items-center justify-between gap-4 pb-2.5 ${
               entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
             }`}
           >
-            <span className="font-mono text-[10px] tracking-[0.28em] text-[#BEE7FF] uppercase drop-shadow-sm">
+            <span className="font-mono text-[10px] tracking-[0.22em] text-[#BEE7FF] uppercase drop-shadow-sm sm:tracking-[0.28em]">
               NORTHFRAME DESIGNS — POLAR ARCHIVE
             </span>
             <span className="hidden font-mono text-[10px] tracking-[0.26em] text-[#D7EEFF]/80 uppercase sm:inline">
@@ -186,12 +186,12 @@ export function OpeningEntrance({
         </div>
 
         {/* Open Central Viewport Window so the Sculptural Ice Portal & Live 3D Particle Core Breathe */}
-        <div className="relative z-10 min-h-[24svh] sm:min-h-[26svh] lg:min-h-[30svh]" aria-hidden="true" />
+        <div className="relative z-10 min-h-[30svh] sm:min-h-[28svh] lg:min-h-[32svh]" aria-hidden="true" />
 
         {/* Lower Editorial Stage: Dramatic Headline + Descriptor + Scroll Plumb-line */}
         <div className="nf-hero-copy-block relative z-10 mx-auto w-full max-w-[1480px] px-5 pb-6 sm:px-8 sm:pb-9">
-          <div className="mb-5">
-            <h1 className="font-display text-[clamp(2rem,4.7vw,4.35rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#FFFFFF] uppercase drop-shadow-[0_12px_36px_rgba(3,16,36,0.75)]">
+          <div className="mb-4 sm:mb-5">
+            <h1 className="font-display text-[clamp(1.75rem,4.7vw,4.35rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[#FFFFFF] uppercase drop-shadow-[0_12px_36px_rgba(3,16,36,0.85)]">
               <span className={`block ${entranceReady ? 'nf-hero-rise-1' : 'opacity-0'}`}>
                 WE MAKE THE DIGITAL
               </span>
@@ -323,7 +323,7 @@ export function OpeningEntrance({
                 type="button"
                 onClick={() => onJumpToProject(world.id)}
                 data-cursor={`ROOM ${world.number}`}
-                className="nf-triptych-card nf-corner-marks group relative flex flex-col overflow-hidden border border-[#FFFFFF]/90 bg-white/75 text-left shadow-[0_24px_60px_-28px_rgba(7,30,61,0.28)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-[#5BB8E8] hover:shadow-[0_30px_70px_-25px_rgba(27,111,168,0.34)]"
+                className="nf-triptych-card nf-corner-marks group relative flex flex-col overflow-hidden border border-[#FFFFFF]/90 bg-white/88 text-left shadow-[0_24px_60px_-28px_rgba(7,30,61,0.28)] transition-all duration-500 hover:-translate-y-1 hover:border-[#5BB8E8] hover:shadow-[0_30px_70px_-25px_rgba(27,111,168,0.34)] lg:bg-white/75 lg:backdrop-blur-md"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[4/5]">
                   <img

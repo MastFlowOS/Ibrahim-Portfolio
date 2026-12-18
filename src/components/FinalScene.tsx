@@ -249,7 +249,7 @@ export function FinalScene({ onBackToTop }: FinalSceneProps) {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="e.g. Elena / Atelier Sol"
-                  className="mt-2 h-12 w-full border border-[#BEE7FF]/22 bg-[#04152D] px-4 text-sm text-white placeholder:text-[#A9C4DC]/55 focus:border-[#9EDBFF] focus:outline-none"
+                  className="mt-2 h-12 w-full border border-[#BEE7FF]/22 bg-[#04152D] px-4 text-base text-white placeholder:text-[#A9C4DC]/55 focus:border-[#9EDBFF] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export function FinalScene({ onBackToTop }: FinalSceneProps) {
                   value={ideaNote}
                   onChange={(e) => setIdeaNote(e.target.value)}
                   placeholder="Timeline, goals, or the feeling you want the site to evoke..."
-                  className="mt-2 w-full border border-[#BEE7FF]/22 bg-[#04152D] p-4 text-sm text-white placeholder:text-[#A9C4DC]/55 focus:border-[#9EDBFF] focus:outline-none"
+                  className="mt-2 w-full border border-[#BEE7FF]/22 bg-[#04152D] p-4 text-base text-white placeholder:text-[#A9C4DC]/55 focus:border-[#9EDBFF] focus:outline-none sm:text-sm"
                 />
               </div>
 

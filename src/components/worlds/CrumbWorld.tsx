@@ -86,13 +86,19 @@ export function CrumbWorld({ onExploreLive, onViewDetails }: CrumbWorldProps) {
     if (reducedMotion || !sectionRef.current || !kineticTrackRef.current) return;
 
     const ctx = gsap.context(() => {
+      let lastBucket = -1;
       ScrollTrigger.create({
         trigger: kineticTrackRef.current,
-        start: 'top 65%',
-        end: 'bottom 45%',
+        start: 'top 75%',
+        end: 'bottom 35%',
         scrub: 0.4,
         onUpdate: (self) => {
-          setScrollProgress(self.progress);
+          // Quantize to ~2% steps so mobile scroll doesn't flood React with 60fps re-renders
+          const bucket = Math.round(self.progress * 50);
+          if (bucket !== lastBucket) {
+            lastBucket = bucket;
+            setScrollProgress(bucket / 50);
+          }
         },
       });
     }, sectionRef);
@@ -149,7 +155,7 @@ export function CrumbWorld({ onExploreLive, onViewDetails }: CrumbWorldProps) {
             <p className="font-serif text-xl italic text-[#9A5824] sm:text-2xl">
               {project.tagline}
             </p>
-            <h2 className="mt-1 font-serif text-[clamp(3.8rem,14vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.03em] text-[#3A1F18] uppercase">
+            <h2 className="mt-2 font-serif text-[clamp(3.2rem,13vw,9.5rem)] font-semibold leading-[0.92] tracking-[-0.03em] text-[#3A1F18] uppercase">
               {project.name}
             </h2>
           </div>
@@ -165,7 +171,7 @@ export function CrumbWorld({ onExploreLive, onViewDetails }: CrumbWorldProps) {
            ============================================================ */}
         <div
           ref={kineticTrackRef}
-          className="mt-12 border border-[#3A1F18]/20 bg-[#FDF7F2]/80 p-5 shadow-[0_32px_90px_-40px_rgba(58,31,24,0.35)] backdrop-blur-sm sm:p-8 lg:mt-16 lg:p-10"
+          className="mt-12 border border-[#3A1F18]/20 bg-[#FDF7F2]/95 p-5 shadow-[0_32px_90px_-40px_rgba(58,31,24,0.35)] sm:p-8 lg:mt-16 lg:bg-[#FDF7F2]/80 lg:p-10 lg:backdrop-blur-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3A1F18]/14 pb-5">
             <div>

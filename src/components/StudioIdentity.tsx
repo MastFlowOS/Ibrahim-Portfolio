@@ -112,7 +112,7 @@ export function StudioIdentity() {
         </div>
 
         {/* Frosted Crystalline Architectural Ledger */}
-        <div className="mt-16 grid grid-cols-1 divide-y divide-[#1D6FA5]/20 border-y border-[#1D6FA5]/25 bg-white/62 backdrop-blur-md md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-24">
+        <div className="mt-16 grid grid-cols-1 divide-y divide-[#1D6FA5]/20 border-y border-[#1D6FA5]/25 bg-white/88 lg:bg-white/62 lg:backdrop-blur-md md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-24">
           {PRINCIPLES.map((item) => (
             <div key={item.code} className="studio-reveal p-7 sm:p-9">
               <div className="flex items-center justify-between">

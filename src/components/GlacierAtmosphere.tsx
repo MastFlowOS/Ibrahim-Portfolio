@@ -116,6 +116,12 @@ export function GlacierAtmosphere({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isMobile = window.innerWidth < 1024;
+    // On mobile, skip ambient-only snow canvases so scrolling stays 60fps
+    if (isMobile && !showPortalSculpture) {
+      return;
+    }
+
     let rafId = 0;
     let width = 0;
     let height = 0;
@@ -129,7 +135,7 @@ export function GlacierAtmosphere({
 
     const seedMotes = (w: number, h: number) => {
       motes.length = 0;
-      const count = w < 640 ? Math.round(snowCount * 0.55) : snowCount;
+      const count = w < 640 ? Math.min(18, Math.round(snowCount * 0.25)) : snowCount;
       for (let i = 0; i < count; i++) {
         motes.push({
           x: Math.random() * w,
@@ -261,7 +267,7 @@ export function GlacierAtmosphere({
     };
 
     const loop = () => {
-      if (!inView || reducedMotion) {
+      if (!inView || reducedMotion || isMobile) {
         rafId = 0;
         return;
       }
@@ -270,7 +276,7 @@ export function GlacierAtmosphere({
     };
 
     const startLoop = () => {
-      if (reducedMotion) {
+      if (reducedMotion || isMobile) {
         drawFrame();
         return;
       }
