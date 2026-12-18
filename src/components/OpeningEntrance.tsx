@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Compass } from 'lucide-react';
 import { STUDIO } from '@/config/studio';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { GlacierAtmosphere } from '@/components/GlacierAtmosphere';
+import { PolarCompass, type PortalBox } from '@/components/PolarCompass';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,6 +42,13 @@ const PREVIEW_WORLDS = [
   },
 ];
 
+// Measured normalized geometry of the inner gold bezel in hero-portal.jpg (1344 x 756)
+const IMG_W = 1344;
+const IMG_H = 756;
+const PORTAL_CX = 0.4952;
+const PORTAL_CY = 0.5165;
+const PORTAL_DIAM_H = 0.5;
+
 export function OpeningEntrance({
   entranceReady,
   onEnterExhibition,
@@ -48,7 +56,56 @@ export function OpeningEntrance({
 }: OpeningEntranceProps) {
   const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
+  const portalStageRef = useRef<HTMLDivElement>(null);
   const transitionRef = useRef<HTMLElement>(null);
+
+  const [portalBox, setPortalBox] = useState<PortalBox>({
+    x: 713,
+    y: 330,
+    diameter: 360,
+  });
+
+  const [activeQuip, setActiveQuip] = useState<{
+    code: string;
+    status: 'locked' | 'rejected';
+    message: string;
+  }>({
+    code: '000° TASTE COMPASS · LIVE',
+    status: 'locked',
+    message: 'Aim at a bearing (or tap one) — our needle is allergic to bad web cliches.',
+  });
+
+  // Sub-pixel lock: keeps PolarCompass concentrically inside the carved ice-and-gold ring across all viewports
+  useEffect(() => {
+    const stage = portalStageRef.current;
+    if (!stage) return;
+
+    const computeBox = () => {
+      const rect = stage.getBoundingClientRect();
+      const sw = Math.max(1, rect.width);
+      const sh = Math.max(1, rect.height);
+      const scale = Math.max(sw / IMG_W, sh / IMG_H);
+      const rw = IMG_W * scale;
+      const rh = IMG_H * scale;
+      const ox = (sw - rw) * 0.5;
+      const oy = (sh - rh) * 0.5;
+
+      setPortalBox({
+        x: ox + PORTAL_CX * rw,
+        y: oy + PORTAL_CY * rh,
+        diameter: PORTAL_DIAM_H * rh,
+      });
+    };
+
+    computeBox();
+    const ro = new ResizeObserver(computeBox);
+    ro.observe(stage);
+    window.addEventListener('resize', computeBox);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', computeBox);
+    };
+  }, []);
 
   useEffect(() => {
     if (reducedMotion || !rootRef.current || window.innerWidth < 1024) return;
@@ -56,13 +113,11 @@ export function OpeningEntrance({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // Desktop: cinematic portal push-in + frosted atrium reveal
       mm.add('(min-width: 1024px)', () => {
         if (!transitionRef.current) return;
 
-        // Push the camera gently toward the ice portal as the user starts scrolling
-        gsap.to('.nf-glacier-stage-img', {
-          scale: 1.15,
+        gsap.to('.nf-glacier-stage-wrap', {
+          scale: 1.1,
           yPercent: -3,
           ease: 'none',
           scrollTrigger: {
@@ -73,7 +128,6 @@ export function OpeningEntrance({
           },
         });
 
-        // Frosted glacier atrium transition revealing the 3 exhibition rooms cleanly without clipping text
         const portalTl = gsap.timeline({
           scrollTrigger: {
             trigger: transitionRef.current,
@@ -111,46 +165,61 @@ export function OpeningEntrance({
   return (
     <div ref={rootRef}>
       {/* ================================================================
-          ACT 00: THE ENTRANCE — SCULPTURAL GLACIER & PORTAL WORLD
+          ACT 00: THE ENTRANCE — SCULPTURAL GLACIER & ANTI-BORING COMPASS
          ================================================================ */}
       <section
         id="entrance"
         data-chapter="entrance"
         data-surface="dark"
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#04152D] text-[#F5F9FC]"
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#031024] text-[#F5F9FC]"
       >
-        {/* Full-Bleed Sculptural Glacial Portal 3D Environment */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {/* Top-Anchored Sculptural Ice Portal Stage + Concentric Interactive Compass */}
+        <div
+          ref={portalStageRef}
+          className="nf-glacier-stage-wrap absolute inset-x-0 top-[44px] h-[51svh] overflow-hidden sm:top-[28px] sm:h-[58svh] lg:top-0 lg:h-[74%]"
+        >
           <img
             src="/media/glacier/hero-portal.jpg"
             alt=""
+            aria-hidden="true"
             fetchPriority="high"
-            className="nf-glacier-stage-img h-full w-full object-cover object-[50%_46%]"
+            className="pointer-events-none h-full w-full object-cover object-center"
           />
 
-          {/* Subtle luminous glacier-blue aurora sheen (desktop only to keep mobile 60fps) */}
-          <div className="nf-aurora-drift hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(130,214,255,0.22),transparent_56%)]" />
+          {/* Subtle luminous glacier-blue aurora sheen (desktop only) */}
+          <div
+            aria-hidden="true"
+            className="nf-aurora-drift pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_50%_45%,rgba(130,214,255,0.20),transparent_56%)] lg:block"
+          />
 
-          {/* Clean top and bottom readability scrims — keeps the central ice portal luminous & unobstructed */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#031024]/85 via-[#031024]/40 to-transparent lg:h-44" />
-          <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#031024] via-[#04162E]/90 to-transparent lg:h-[56%] lg:via-[#04162E]/78" />
+          {/* Seamless top & bottom melt into #031024 polar mirror water */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#031024] via-[#031024]/45 to-transparent lg:h-36"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#031024] via-[#031024]/75 to-transparent lg:h-36"
+          />
+
+          {/* Live Interactive Polar Astrolabe Compass locked directly inside the ice ring */}
+          <PolarCompass
+            portalBox={portalBox}
+            activeQuip={activeQuip}
+            onQuipChange={setActiveQuip}
+          />
         </div>
 
-        {/* Live Interactive 3D Particle Sculpture Inside the Portal + Drifting Arctic Snow */}
+        {/* Desktop Drifting Arctic Snow */}
         <div className="pointer-events-none absolute inset-0 z-[5]">
-          <GlacierAtmosphere
-            showPortalSculpture
-            portalCenterY={0.43}
-            snowCount={84}
-            tone="dark"
-          />
+          <GlacierAtmosphere snowCount={74} tone="dark" />
         </div>
 
         {/* Subtle grain overlay (desktop only) */}
         <div aria-hidden="true" className="nf-grain pointer-events-none absolute inset-0 z-[6]" />
 
         {/* Top Exhibition Coordinate Strip */}
-        <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 pt-20 sm:px-8 sm:pt-24">
+        <div className="pointer-events-none relative z-20 mx-auto w-full max-w-[1480px] px-5 pt-20 sm:px-8 sm:pt-22">
           <div
             className={`flex items-center justify-between gap-4 pb-2.5 ${
               entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
@@ -163,16 +232,47 @@ export function OpeningEntrance({
               03 WORLDS · AEGEAN / FORNO / CRUMB
             </span>
           </div>
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#BEE7FF]/45 to-transparent" />
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#BEE7FF]/40 to-transparent" />
         </div>
 
-        {/* Open Central Viewport Window so the Sculptural Ice Portal & Live 3D Particle Core Breathe */}
-        <div className="relative z-10 min-h-[30svh] sm:min-h-[28svh] lg:min-h-[32svh]" aria-hidden="true" />
+        {/* Unobstructed Central Window for the Interactive Polar Compass */}
+        <div
+          className="pointer-events-none relative z-10 min-h-[41svh] sm:min-h-[44svh] lg:min-h-[50svh]"
+          aria-hidden="true"
+        />
 
-        {/* Lower Editorial Stage: Dramatic Headline + Descriptor + Scroll Plumb-line */}
-        <div className="nf-hero-copy-block relative z-10 mx-auto w-full max-w-[1480px] px-5 pb-6 sm:px-8 sm:pb-9">
-          <div className="mb-4 sm:mb-5">
-            <h1 className="font-display text-[clamp(1.75rem,4.7vw,4.35rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[#FFFFFF] uppercase drop-shadow-[0_12px_36px_rgba(3,16,36,0.85)]">
+        {/* Lower Editorial Deck: Witty Compass Readout + Headline + Descriptor + Scroll Cue */}
+        <div className="nf-hero-copy-block relative z-20 mx-auto w-full max-w-[1480px] px-5 pb-6 sm:px-8 sm:pb-8">
+          {/* Live Interactive Compass Telemetry Readout Pill */}
+          <div
+            aria-live="polite"
+            className={`mb-4 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 border px-3.5 py-2 transition-colors duration-300 ${
+              entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
+            } ${
+              activeQuip.status === 'rejected'
+                ? 'border-[#E6B26A]/55 bg-[#1C1613]/88 text-[#FCE6C4]'
+                : 'border-[#7BD3FA]/40 bg-[#061B38]/88 text-[#E6F5FF]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-medium tracking-[0.2em] uppercase">
+              <Compass
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  activeQuip.status === 'rejected' ? 'text-[#E6B26A]' : 'text-[#7BD3FA]'
+                }`}
+                aria-hidden="true"
+              />
+              <span className={activeQuip.status === 'rejected' ? 'text-[#E6B26A]' : 'text-[#7BD3FA]'}>
+                {activeQuip.code}
+              </span>
+            </span>
+            <span className="hidden h-3 w-px bg-current opacity-25 sm:inline-block" aria-hidden="true" />
+            <span className="font-sans text-xs leading-snug text-white/90 sm:text-[13px]">
+              {activeQuip.message}
+            </span>
+          </div>
+
+          <div className="mb-4">
+            <h1 className="font-display text-[clamp(1.7rem,4.3vw,3.95rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[#FFFFFF] uppercase drop-shadow-[0_10px_30px_rgba(3,16,36,0.9)]">
               <span className={`block ${entranceReady ? 'nf-hero-rise-1' : 'opacity-0'}`}>
                 WE MAKE THE DIGITAL
               </span>
@@ -191,13 +291,13 @@ export function OpeningEntrance({
 
           <div className="h-px w-full bg-gradient-to-r from-[#9EDBFF]/45 via-[#FFFFFF]/18 to-[#C8A96A]/45" />
 
-          <div className="mt-5 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             {/* Required Studio Descriptor */}
             <div className={`space-y-1 ${entranceReady ? 'nf-hero-rise-3' : 'opacity-0'}`}>
-              <p className="font-mono text-[11px] font-medium tracking-[0.26em] text-[#FFFFFF] uppercase">
+              <p className="font-mono text-[10.5px] font-medium tracking-[0.26em] text-[#FFFFFF] uppercase sm:text-[11px]">
                 {STUDIO.descriptorTop}
               </p>
-              <p className="font-mono text-[10px] tracking-[0.26em] text-[#B8D9F0] uppercase">
+              <p className="font-mono text-[9.5px] tracking-[0.24em] text-[#B8D9F0] uppercase sm:text-[10px]">
                 {STUDIO.descriptorBottom}
               </p>
             </div>
@@ -207,7 +307,7 @@ export function OpeningEntrance({
               type="button"
               onClick={onEnterExhibition}
               data-cursor="ENTER"
-              className={`group inline-flex min-h-[48px] items-center gap-4 self-start text-left sm:self-end ${
+              className={`group inline-flex min-h-[46px] items-center gap-4 self-start text-left sm:self-end ${
                 entranceReady ? 'nf-hero-rise-3' : 'opacity-0'
               }`}
             >
@@ -219,7 +319,7 @@ export function OpeningEntrance({
                   Step through the ice portal
                 </span>
               </span>
-              <span className="relative flex h-12 w-10 items-center justify-center overflow-hidden border border-[#9EDBFF]/55 bg-[#04152D]/50 backdrop-blur-md transition-colors group-hover:border-[#C8A96A]">
+              <span className="relative flex h-11 w-10 items-center justify-center overflow-hidden border border-[#9EDBFF]/55 bg-[#04152D]/75 transition-colors group-hover:border-[#C8A96A]">
                 <span
                   aria-hidden="true"
                   className="nf-plumb-runner absolute inset-x-1/2 top-0 h-6 w-px bg-[#9EDBFF]"
@@ -244,7 +344,6 @@ export function OpeningEntrance({
         data-surface="light"
         className="relative min-h-[88svh] overflow-hidden bg-gradient-to-b from-[#EBF6FD] via-[#DDF0FB] to-[#CFE9F9] text-[#071E3D] lg:min-h-[100svh]"
       >
-        {/* Subtle glacier ridge backdrop at base of the bright white/ice-blue atrium */}
         <img
           src="/media/glacier/studio-ice-field.jpg"
           alt=""
@@ -257,12 +356,10 @@ export function OpeningEntrance({
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4FAFF]/90 via-[#E7F4FC]/72 to-[#CFE9F9]/55"
         />
 
-        {/* Delicate drifting frost motes on bright ice */}
         <div className="pointer-events-none absolute inset-0 z-[2]">
           <GlacierAtmosphere snowCount={42} tone="light" />
         </div>
 
-        {/* Desktop split watermark typography parting during scroll */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[3] hidden items-center justify-between px-10 lg:flex"
@@ -275,9 +372,7 @@ export function OpeningEntrance({
           </span>
         </div>
 
-        {/* Expanding Frosted Aperture Container */}
         <div className="nf-portal-frame relative z-10 mx-auto flex min-h-[88svh] max-w-[1480px] flex-col justify-between px-5 pb-16 pt-24 sm:px-8 sm:pt-28 lg:min-h-[100svh] lg:pb-20 lg:pt-28">
-          {/* Prologue header */}
           <div className="flex flex-col justify-between gap-6 border-t border-[#1D6FA5]/25 pt-6 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-[10px] font-medium tracking-[0.28em] text-[#1B6FA8] uppercase">
@@ -296,7 +391,6 @@ export function OpeningEntrance({
             </p>
           </div>
 
-          {/* Triptych Frosted Crystal Doorways */}
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:mt-12 lg:gap-7">
             {PREVIEW_WORLDS.map((world, idx) => (
               <button
@@ -351,7 +445,6 @@ export function OpeningEntrance({
             ))}
           </div>
 
-          {/* Subtle transition cue */}
           <div className="mt-10 flex items-center justify-between border-b border-[#1D6FA5]/20 pb-4 font-mono text-[10px] tracking-[0.24em] text-[#2B5378] uppercase">
             <span>EXHIBITION BEGINS BELOW</span>
             <span className="font-medium text-[#0A4D80]">01 / AEGEAN ↓</span>
