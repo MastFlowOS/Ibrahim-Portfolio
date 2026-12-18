@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { PORTRAIT_POINTS } from '@/data/portraitPoints';
 
 interface GlacierAtmosphereProps {
   /** Renders the interactive 3D point-cloud crystalline glacier emblem inside the hero portal */
@@ -37,24 +36,63 @@ interface Point3D {
 function buildCrystalPointCloud(): Point3D[] {
   const pts: Point3D[] = [];
 
-  // 1. Pre-sampled 3D halftone dot-matrix portrait of the founder
-  for (let i = 0; i < PORTRAIT_POINTS.length; i++) {
-    const [x, y, z, r, hueIdx] = PORTRAIT_POINTS[i];
-    const hue: Point3D['hue'] = hueIdx === 0 ? 'white' : hueIdx === 1 ? 'ice' : 'glacier';
-    pts.push({ x, y, z, hue, size: r * 0.9 });
+  // 1. Sculptural crystalline glacial mountain / northern prism wave inside the portal
+  const ridges = 16;
+  const cols = 22;
+  for (let i = 0; i < ridges; i++) {
+    const u = (i / (ridges - 1)) * 2 - 1;
+    for (let j = 0; j < cols; j++) {
+      const v = (j / (cols - 1)) * 2 - 1;
+      const dist = Math.hypot(u * 0.9, v * 1.15);
+      if (dist > 1.05) continue;
+
+      const crest =
+        Math.exp(-((u + 0.12) ** 2 * 3.4 + (v + 0.05) ** 2 * 5.2)) * 0.68 +
+        Math.exp(-((u - 0.36) ** 2 * 5.5 + (v - 0.14) ** 2 * 6.5)) * 0.44 +
+        Math.sin(u * 4.2 + v * 2.1) * 0.07;
+
+      const x = u * 0.96;
+      const y = -crest + 0.24 + v * 0.16;
+      const z = v * 0.72;
+
+      const hue: Point3D['hue'] =
+        crest > 0.48 ? 'white' : crest > 0.24 ? 'ice' : 'glacier';
+
+      pts.push({
+        x,
+        y,
+        z,
+        hue,
+        size: crest > 0.42 ? 2.1 : 1.45,
+      });
+    }
   }
 
-  // 2. Delicate orbital halo ring framing the portrait inside the ice portal
-  const ringCount = 56;
+  // 2. Delicate orbital northern horizon ring & crystalline reflection arc below
+  const ringCount = 68;
   for (let k = 0; k < ringCount; k++) {
     const theta = (k / ringCount) * Math.PI * 2;
-    const rad = 0.88;
+    const rad = 0.86;
     pts.push({
       x: Math.cos(theta) * rad,
-      y: 0.72 + Math.sin(theta) * 0.05,
-      z: Math.sin(theta) * rad * 0.45,
-      hue: k % 8 === 0 ? 'gold' : 'ice',
-      size: k % 8 === 0 ? 1.8 : 1.0,
+      y: 0.34 + Math.sin(theta * 2) * 0.025,
+      z: Math.sin(theta) * rad * 0.65,
+      hue: k % 9 === 0 ? 'gold' : 'ice',
+      size: k % 9 === 0 ? 1.9 : 1.15,
+    });
+  }
+
+  // 3. Elevated North Star crystalline spire point cluster
+  for (let s = 0; s < 26; s++) {
+    const t = s / 25;
+    const angle = t * Math.PI * 4;
+    const radius = (1 - t) * 0.22;
+    pts.push({
+      x: -0.1 + Math.cos(angle) * radius,
+      y: -0.42 - t * 0.22,
+      z: Math.sin(angle) * radius,
+      hue: s > 18 ? 'white' : 'glacier',
+      size: s > 21 ? 2.3 : 1.35,
     });
   }
 
@@ -167,15 +205,14 @@ export function GlacierAtmosphere({
         ctx.fill();
       }
 
-      // 2. Live 3D Dot-Matrix Portrait Hologram Inside Monumental Portal
+      // 2. Live 3D Particle Crystal Sculpture Inside Monumental Portal
       if (showPortalSculpture && cloud.length > 0) {
         const cx = width * 0.5;
         const cy = height * (width < 640 ? 0.37 : portalCenterY);
-        const scale = Math.min(width, height) * (width < 640 ? 0.23 : 0.205);
+        const scale = Math.min(width, height) * (width < 640 ? 0.24 : 0.215);
 
-        // Subtle frontal 3D hologram tilt so the face always faces the viewer
-        const rotY = isMobile || reducedMotion ? 0 : Math.sin(time * 0.55) * 0.14 + pointer.x * 0.26;
-        const rotX = isMobile || reducedMotion ? 0.04 : 0.04 + Math.sin(time * 0.4) * 0.05 + pointer.y * 0.14;
+        const rotY = isMobile || reducedMotion ? 0.3 : time * 0.45 + pointer.x * 0.42;
+        const rotX = isMobile || reducedMotion ? 0.22 : 0.22 + Math.sin(time * 0.35) * 0.06 + pointer.y * 0.18;
         const cosY = Math.cos(rotY);
         const sinY = Math.sin(rotY);
         const cosX = Math.cos(rotX);
@@ -186,8 +223,8 @@ export function GlacierAtmosphere({
 
         // Soft inner portal glacier nebula halo
         const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.15);
-        halo.addColorStop(0, 'rgba(130, 214, 255, 0.18)');
-        halo.addColorStop(0.55, 'rgba(58, 160, 226, 0.07)');
+        halo.addColorStop(0, 'rgba(130, 214, 255, 0.22)');
+        halo.addColorStop(0.55, 'rgba(58, 160, 226, 0.08)');
         halo.addColorStop(1, 'rgba(4, 21, 45, 0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
@@ -196,20 +233,19 @@ export function GlacierAtmosphere({
 
         for (let i = 0; i < cloud.length; i++) {
           const p = cloud[i];
-          const waveZ = isMobile || reducedMotion ? 0 : Math.sin(time * 1.4 + p.x * 3.0 + p.y * 2.5) * 0.015;
-          const pz0 = p.z + waveZ;
+          const waveY = isMobile || reducedMotion ? 0 : Math.sin(time * 1.6 + p.x * 3.1 + p.z * 2.4) * 0.025;
+          const py0 = p.y + waveY;
 
-          // Rotate around Y then X
-          const rx = p.x * cosY - pz0 * sinY;
-          const rz1 = p.x * sinY + pz0 * cosY;
-          const ry = p.y * cosX - rz1 * sinX;
-          const rz = p.y * sinX + rz1 * cosX;
+          const rx = p.x * cosY - p.z * sinY;
+          const rz1 = p.x * sinY + p.z * cosY;
+          const ry = py0 * cosX - rz1 * sinX;
+          const rz = py0 * sinX + rz1 * cosX;
 
-          const perspective = 2.8 / (2.8 - rz);
+          const perspective = 2.6 / (2.6 - rz);
           const sx = cx + rx * scale * perspective;
           const sy = cy + ry * scale * perspective;
-          const dotRadius = Math.max(0.7, p.size * perspective * (width < 640 ? 0.72 : 0.88));
-          const depthAlpha = Math.max(0.22, Math.min(0.95, 0.55 + rz * 0.45));
+          const dotRadius = Math.max(0.75, p.size * perspective * 0.92);
+          const depthAlpha = Math.max(0.16, Math.min(0.95, 0.42 + (rz + 1) * 0.34));
 
           ctx.beginPath();
           ctx.arc(sx, sy, dotRadius, 0, Math.PI * 2);
