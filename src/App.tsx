@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { ProjectItem } from '@/config/projects';
 import { ApertureCursor } from '@/components/ApertureCursor';
 import { ExhibitionChrome } from '@/components/ExhibitionChrome';
+import { GlacialCurtain } from '@/components/GlacialCurtain';
 import { OpeningEntrance } from '@/components/OpeningEntrance';
 import { AegeanWorld } from '@/components/worlds/AegeanWorld';
 import { FornoWorld } from '@/components/worlds/FornoWorld';
@@ -23,6 +24,7 @@ export function App() {
   const [isLightSurface, setIsLightSurface] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const [entranceReady, setEntranceReady] = useState(false);
   const [modalProject, setModalProject] = useState<ProjectItem | null>(null);
   const [modalMode, setModalMode] = useState<ProjectModalMode>('details');
 
@@ -105,6 +107,8 @@ export function App() {
         Skip to exhibition
       </a>
 
+      <GlacialCurtain onReady={() => setEntranceReady(true)} />
+
       <ApertureCursor />
 
       <ExhibitionChrome
@@ -116,6 +120,7 @@ export function App() {
 
       <main id="main-exhibition">
         <OpeningEntrance
+          entranceReady={entranceReady}
           onEnterExhibition={() => jumpToSection('enter-northframe')}
           onJumpToProject={jumpToSection}
         />

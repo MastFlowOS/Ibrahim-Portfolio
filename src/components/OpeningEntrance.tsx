@@ -9,6 +9,7 @@ import { GlacierAtmosphere } from '@/components/GlacierAtmosphere';
 gsap.registerPlugin(ScrollTrigger);
 
 interface OpeningEntranceProps {
+  entranceReady: boolean;
   onEnterExhibition: () => void;
   onJumpToProject: (sectionId: string) => void;
 }
@@ -41,6 +42,7 @@ const PREVIEW_WORLDS = [
 ];
 
 export function OpeningEntrance({
+  entranceReady,
   onEnterExhibition,
   onJumpToProject,
 }: OpeningEntranceProps) {
@@ -168,7 +170,11 @@ export function OpeningEntrance({
 
         {/* Top Exhibition Coordinate Strip */}
         <div className="relative z-10 mx-auto w-full max-w-[1480px] px-5 pt-22 sm:px-8 sm:pt-24">
-          <div className="nf-hero-rise-1 flex items-center justify-between gap-4 pb-3">
+          <div
+            className={`flex items-center justify-between gap-4 pb-3 ${
+              entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
+            }`}
+          >
             <span className="font-mono text-[10px] tracking-[0.28em] text-[#BEE7FF] uppercase drop-shadow-sm">
               NORTHFRAME DESIGNS — POLAR ARCHIVE
             </span>
@@ -186,8 +192,14 @@ export function OpeningEntrance({
         <div className="nf-hero-copy-block relative z-10 mx-auto w-full max-w-[1480px] px-5 pb-6 sm:px-8 sm:pb-9">
           <div className="mb-5">
             <h1 className="font-display text-[clamp(2rem,4.7vw,4.35rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#FFFFFF] uppercase drop-shadow-[0_12px_36px_rgba(3,16,36,0.75)]">
-              <span className="nf-hero-rise-1 block">WE MAKE THE DIGITAL</span>
-              <span className="nf-hero-rise-2 flex flex-wrap items-baseline gap-x-[0.2em]">
+              <span className={`block ${entranceReady ? 'nf-hero-rise-1' : 'opacity-0'}`}>
+                WE MAKE THE DIGITAL
+              </span>
+              <span
+                className={`flex flex-wrap items-baseline gap-x-[0.2em] ${
+                  entranceReady ? 'nf-hero-rise-2' : 'opacity-0'
+                }`}
+              >
                 <span>WORLD FEEL</span>
                 <em className="font-serif text-[1.15em] font-normal italic tracking-[-0.01em] text-[#9EDBFF] lowercase first-letter:uppercase">
                   Different.
@@ -200,7 +212,7 @@ export function OpeningEntrance({
 
           <div className="mt-5 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             {/* Required Studio Descriptor */}
-            <div className="nf-hero-rise-3 space-y-1">
+            <div className={`space-y-1 ${entranceReady ? 'nf-hero-rise-3' : 'opacity-0'}`}>
               <p className="font-mono text-[11px] font-medium tracking-[0.26em] text-[#FFFFFF] uppercase">
                 {STUDIO.descriptorTop}
               </p>
@@ -214,7 +226,9 @@ export function OpeningEntrance({
               type="button"
               onClick={onEnterExhibition}
               data-cursor="ENTER"
-              className="nf-hero-rise-3 group inline-flex min-h-[48px] items-center gap-4 self-start text-left sm:self-end"
+              className={`group inline-flex min-h-[48px] items-center gap-4 self-start text-left sm:self-end ${
+                entranceReady ? 'nf-hero-rise-3' : 'opacity-0'
+              }`}
             >
               <span className="flex flex-col items-start sm:items-end">
                 <span className="font-mono text-[10px] tracking-[0.28em] text-[#9EDBFF] uppercase transition-colors group-hover:text-white">
