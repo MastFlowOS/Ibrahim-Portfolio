@@ -43,10 +43,8 @@
     margin: 0;
     background-color: #04152D;
     color: #F5F9FC;
-    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    touch-action: pan-y;
   }
 
   :focus-visible {

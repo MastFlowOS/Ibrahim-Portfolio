@@ -48,6 +48,15 @@ export function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
+    const isDesktop = window.innerWidth >= 1024;
+    if (!isDesktop) {
+      return () => {
+        if (raf) window.cancelAnimationFrame(raf);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      };
+    }
+
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>('[data-chapter]')
     );
@@ -128,7 +137,7 @@ export function App() {
         onJumpTo={jumpToSection}
       />
 
-      <main id="main-exhibition">
+      <main id="main-exhibition" className="overflow-x-clip">
         <OpeningEntrance
           entranceReady={entranceReady}
           onEnterExhibition={() => jumpToSection('enter-northframe')}

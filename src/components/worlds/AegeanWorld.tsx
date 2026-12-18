@@ -30,7 +30,7 @@ export function AegeanWorld({ onExploreLive, onViewDetails }: AegeanWorldProps) 
   const activeMobile = project.mobileShots[mobileIndex] ?? project.mobileShots[0];
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || !sectionRef.current || window.innerWidth < 1024) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();

@@ -70,11 +70,17 @@ export function CrumbWorld({ onExploreLive, onViewDetails }: CrumbWorldProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const kineticTrackRef = useRef<HTMLDivElement>(null);
 
-  const [scrollProgress, setScrollProgress] = useState(0.08);
+  const [scrollProgress, setScrollProgress] = useState(0.96);
   const [manualOverride, setManualOverride] = useState<number | null>(null);
   const [desktopIndex, setDesktopIndex] = useState(0);
 
-  const progress = manualOverride !== null ? manualOverride : reducedMotion ? 0.96 : scrollProgress;
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 1024;
+  const progress =
+    manualOverride !== null
+      ? manualOverride
+      : reducedMotion || isMobileViewport
+        ? 0.96
+        : scrollProgress;
 
   // Compute active stage (0..3)
   const activeStageIndex =
@@ -83,7 +89,9 @@ export function CrumbWorld({ onExploreLive, onViewDetails }: CrumbWorldProps) {
   const activeDesktop = project.desktopShots[desktopIndex] ?? project.desktopShots[0];
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current || !kineticTrackRef.current) return;
+    if (reducedMotion || !sectionRef.current || !kineticTrackRef.current || window.innerWidth < 1024) {
+      return;
+    }
 
     const ctx = gsap.context(() => {
       let lastBucket = -1;

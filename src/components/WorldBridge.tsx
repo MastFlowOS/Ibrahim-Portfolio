@@ -27,7 +27,7 @@ export function WorldBridge({
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (reducedMotion || !bridgeRef.current || !trackRef.current) return;
+    if (reducedMotion || !bridgeRef.current || !trackRef.current || window.innerWidth < 1024) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(

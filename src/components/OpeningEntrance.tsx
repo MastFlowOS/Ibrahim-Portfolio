@@ -51,7 +51,7 @@ export function OpeningEntrance({
   const transitionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (reducedMotion || !rootRef.current) return;
+    if (reducedMotion || !rootRef.current || window.innerWidth < 1024) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
@@ -73,7 +73,7 @@ export function OpeningEntrance({
           },
         });
 
-        // Pinned frosted glacier atrium transition revealing the 3 exhibition rooms cleanly without clipping text
+        // Frosted glacier atrium transition revealing the 3 exhibition rooms cleanly without clipping text
         const portalTl = gsap.timeline({
           scrollTrigger: {
             trigger: transitionRef.current,
@@ -102,25 +102,6 @@ export function OpeningEntrance({
             { y: 0, opacity: 1, scale: 1, stagger: 0.1, duration: 0.75, ease: 'power2.out' },
             0.1
           );
-      });
-
-      // Mobile / Tablet: smooth vertical reveal with zero scroll traps
-      mm.add('(max-width: 1023px)', () => {
-        gsap.fromTo(
-          '.nf-triptych-card',
-          { y: 26, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.1,
-            duration: 0.65,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: transitionRef.current,
-              start: 'top 80%',
-            },
-          }
-        );
       });
     }, rootRef);
 

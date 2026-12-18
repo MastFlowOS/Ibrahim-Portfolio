@@ -29,7 +29,7 @@ export function StudioIdentity() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || !sectionRef.current || window.innerWidth < 1024) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(

@@ -94,7 +94,7 @@ export function FornoWorld({ onExploreLive, onViewDetails }: FornoWorldProps) {
   }, 0);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || !sectionRef.current || window.innerWidth < 1024) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
