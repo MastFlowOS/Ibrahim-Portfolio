@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight, Compass } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ShieldAlert, Sparkles } from 'lucide-react';
 import { STUDIO } from '@/config/studio';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { GlacierAtmosphere } from '@/components/GlacierAtmosphere';
-import { PolarCompass, type PortalBox } from '@/components/PolarCompass';
+import {
+  GlacierPortalLens,
+  type PortalBox,
+  type PortalStatusLine,
+} from '@/components/GlacierPortalLens';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,14 +69,10 @@ export function OpeningEntrance({
     diameter: 360,
   });
 
-  const [activeQuip, setActiveQuip] = useState<{
-    code: string;
-    status: 'locked' | 'rejected';
-    message: string;
-  }>({
-    code: '000° TASTE COMPASS · LIVE',
-    status: 'locked',
-    message: 'Aim at a bearing (or tap one) — our needle is allergic to bad web cliches.',
+  const [portalStatus, setPortalStatus] = useState<PortalStatusLine>({
+    badge: 'EXHIBIT 00 · 400-YR GLACIER SEAL',
+    tone: 'ice',
+    text: 'Fragile pressurized arctic glass above. Whatever you do, please don’t tap it.',
   });
 
   // Sub-pixel lock: keeps PolarCompass concentrically inside the carved ice-and-gold ring across all viewports
@@ -202,11 +202,11 @@ export function OpeningEntrance({
             className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#031024] via-[#031024]/75 to-transparent lg:h-36"
           />
 
-          {/* Live Interactive Polar Astrolabe Compass locked directly inside the ice ring */}
-          <PolarCompass
+          {/* Live Interactive Crack-and-Shatter Glacier Glass Lens inside the ring */}
+          <GlacierPortalLens
             portalBox={portalBox}
-            activeQuip={activeQuip}
-            onQuipChange={setActiveQuip}
+            onStatusChange={setPortalStatus}
+            onJumpToProject={onJumpToProject}
           />
         </div>
 
@@ -243,31 +243,45 @@ export function OpeningEntrance({
 
         {/* Lower Editorial Deck: Witty Compass Readout + Headline + Descriptor + Scroll Cue */}
         <div className="nf-hero-copy-block relative z-20 mx-auto w-full max-w-[1480px] px-5 pb-6 sm:px-8 sm:pb-8">
-          {/* Live Interactive Compass Telemetry Readout Pill */}
+          {/* Live Interactive Glacier Seal Status Bar */}
           <div
             aria-live="polite"
             className={`mb-4 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 border px-3.5 py-2 transition-colors duration-300 ${
               entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
             } ${
-              activeQuip.status === 'rejected'
-                ? 'border-[#E6B26A]/55 bg-[#1C1613]/88 text-[#FCE6C4]'
-                : 'border-[#7BD3FA]/40 bg-[#061B38]/88 text-[#E6F5FF]'
+              portalStatus.tone === 'warn'
+                ? 'border-[#E6B26A]/65 bg-[#1C1613]/90 text-[#FCE6C4]'
+                : portalStatus.tone === 'open'
+                  ? 'border-[#8EE0FF]/70 bg-[#062244]/92 text-white'
+                  : 'border-[#7BD3FA]/40 bg-[#061B38]/88 text-[#E6F5FF]'
             }`}
           >
             <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-medium tracking-[0.2em] uppercase">
-              <Compass
-                className={`h-3.5 w-3.5 shrink-0 ${
-                  activeQuip.status === 'rejected' ? 'text-[#E6B26A]' : 'text-[#7BD3FA]'
-                }`}
-                aria-hidden="true"
-              />
-              <span className={activeQuip.status === 'rejected' ? 'text-[#E6B26A]' : 'text-[#7BD3FA]'}>
-                {activeQuip.code}
+              {portalStatus.tone === 'open' ? (
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#8EE0FF]" aria-hidden="true" />
+              ) : (
+                <ShieldAlert
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    portalStatus.tone === 'warn' ? 'text-[#E6B26A]' : 'text-[#7BD3FA]'
+                  }`}
+                  aria-hidden="true"
+                />
+              )}
+              <span
+                className={
+                  portalStatus.tone === 'warn'
+                    ? 'text-[#E6B26A]'
+                    : portalStatus.tone === 'open'
+                      ? 'text-[#8EE0FF]'
+                      : 'text-[#7BD3FA]'
+                }
+              >
+                {portalStatus.badge}
               </span>
             </span>
             <span className="hidden h-3 w-px bg-current opacity-25 sm:inline-block" aria-hidden="true" />
             <span className="font-sans text-xs leading-snug text-white/90 sm:text-[13px]">
-              {activeQuip.message}
+              {portalStatus.text}
             </span>
           </div>
 
