@@ -506,7 +506,7 @@ export function GlacierPortalLens({
             /* =================================================================
                LAYER 3: UNSEALED LIVE PORTAL REEL (Clean, balanced, luxury)
                ================================================================= */
-            <div className="relative z-10 flex h-full w-full flex-col items-center justify-between px-4 pb-5 pt-6 text-center sm:px-7 sm:py-6">
+            <div className="relative z-10 flex h-full w-full flex-col items-center justify-between px-4 pb-5 pt-6 text-center sm:px-7 sm:pb-10 sm:pt-6">
               {/* Top Minimal Pill Switcher */}
               <div className="flex items-center gap-0.5 rounded-full border border-white/20 bg-[#04152D]/78 p-0.5 backdrop-blur-sm sm:gap-1 sm:p-1">
                 {PORTAL_WORLDS.map((w, idx) => (

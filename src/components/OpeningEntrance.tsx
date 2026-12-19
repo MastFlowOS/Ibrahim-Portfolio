@@ -162,10 +162,10 @@ export function OpeningEntrance({
         data-surface="dark"
         className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#031024] text-[#F5F9FC]"
       >
-        {/* Sculptural Ice Portal Stage + Concentric Interactive Glass Lens */}
+        {/* Full-Bleed Sculptural Ice Portal Stage + Concentric Interactive Glass Lens */}
         <div
           ref={portalStageRef}
-          className="nf-glacier-stage-wrap absolute inset-x-0 top-[24px] h-[55svh] overflow-hidden sm:top-[12px] sm:h-[60svh] lg:top-0 lg:h-[76%]"
+          className="nf-glacier-stage-wrap absolute inset-x-0 top-0 z-10 h-[64svh] overflow-hidden sm:h-[68svh] lg:inset-0 lg:h-full"
         >
           <img
             src="/media/glacier/hero-portal.jpg"
@@ -175,14 +175,14 @@ export function OpeningEntrance({
             className="pointer-events-none h-full w-full object-cover object-center"
           />
 
-          {/* Soft top & bottom melt into #031024 polar twilight */}
+          {/* Soft top & bottom atmospheric blend into #031024 polar twilight */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#031024]/85 via-[#031024]/25 to-transparent lg:h-32"
+            className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#031024]/70 via-[#031024]/20 to-transparent lg:h-36"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#031024] via-[#031024]/70 to-transparent lg:h-36"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#031024] via-[#031024]/55 to-transparent lg:h-64"
           />
 
           {/* Interactive Crack-and-Shatter Glacier Glass Lens */}
@@ -194,12 +194,12 @@ export function OpeningEntrance({
         </div>
 
         {/* Subtle Desktop Arctic Snow */}
-        <div className="pointer-events-none absolute inset-0 z-[5]">
+        <div className="pointer-events-none absolute inset-0 z-[15]">
           <GlacierAtmosphere snowCount={56} tone="dark" />
         </div>
 
-        {/* Clean Lower Editorial Stage — Zero Cluttered Boxes */}
-        <div className="nf-hero-copy-block relative z-20 mx-auto w-full max-w-[1480px] px-5 pb-7 pt-[56svh] sm:px-8 sm:pb-9 sm:pt-[60svh] lg:pt-[58svh]">
+        {/* Clean Lower Editorial Stage — pointer-events-none so it NEVER blocks clicks on the glass */}
+        <div className="nf-hero-copy-block pointer-events-none relative z-20 mx-auto mt-auto w-full max-w-[1480px] px-5 pb-7 pt-6 sm:px-8 sm:pb-9">
           {/* Quiet, borderless editorial dialogue whisper */}
           <div
             aria-live="polite"
@@ -270,7 +270,7 @@ export function OpeningEntrance({
               type="button"
               onClick={onEnterExhibition}
               data-cursor="ENTER"
-              className={`group inline-flex min-h-[44px] items-center gap-3.5 self-start text-left sm:self-end ${
+              className={`pointer-events-auto group inline-flex min-h-[44px] items-center gap-3.5 self-start text-left sm:self-end ${
                 entranceReady ? 'nf-hero-rise-3' : 'opacity-0'
               }`}
             >
