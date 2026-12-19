@@ -58,7 +58,7 @@ export function ExhibitionChrome({
         }`}
       >
         <div className="mx-auto flex max-w-[1480px] items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
-          {/* Clean NORTHFRAME Monogram + Wordmark */}
+          {/* Sculptural NORTHFRAME Polar Star Mark + Wordmark */}
           <button
             type="button"
             onClick={() => handleNavigate('entrance')}
@@ -66,21 +66,16 @@ export function ExhibitionChrome({
             className="group flex min-h-[42px] items-center gap-2.5 text-left"
             aria-label="NORTHFRAME DESIGNS — Back to entrance"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
+            <img
+              src="/media/brand/northframe-mark.png"
+              alt=""
               aria-hidden="true"
-              className="transition-transform duration-500 group-hover:scale-105"
-            >
-              <path
-                d="M5 19V5L19 19V5"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="square"
-              />
-            </svg>
+              className={`h-7 w-7 shrink-0 object-contain transition-transform duration-500 group-hover:scale-110 sm:h-8 sm:w-8 ${
+                isLightSurface
+                  ? 'drop-shadow-[0_1px_4px_rgba(4,21,45,0.38)]'
+                  : 'drop-shadow-[0_0_12px_rgba(200,169,106,0.3)]'
+              }`}
+            />
             <span className="font-display text-xs font-bold tracking-[0.28em] uppercase sm:text-[13px]">
               {STUDIO.shortName}
             </span>

@@ -90,12 +90,13 @@ export function GlacialCurtain({ onReady }: GlacialCurtainProps) {
       />
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        {/* Monogram */}
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#9EDBFF]/35 bg-[#071E3D]/75">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 19V5L19 19V5" stroke="#F5F9FC" strokeWidth="2.1" strokeLinecap="square" />
-          </svg>
-        </div>
+        {/* Sculptural NORTHFRAME Polar Star Mark */}
+        <img
+          src="/media/brand/northframe-mark.png"
+          alt=""
+          aria-hidden="true"
+          className="h-14 w-14 object-contain drop-shadow-[0_0_24px_rgba(200,169,106,0.32)]"
+        />
 
         <p className="mt-5 font-display text-sm font-bold tracking-[0.3em] text-white uppercase">
           {STUDIO.shortName}
