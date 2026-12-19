@@ -506,16 +506,16 @@ export function GlacierPortalLens({
             /* =================================================================
                LAYER 3: UNSEALED LIVE PORTAL REEL (Clean, balanced, luxury)
                ================================================================= */
-            <div className="relative z-10 flex h-full w-full flex-col items-center justify-between px-4 pb-5 pt-6 text-center sm:px-7 sm:pb-10 sm:pt-6">
+            <div className="relative z-10 flex h-full w-full flex-col items-center justify-between px-4 py-[10%] text-center sm:px-7">
               {/* Top Minimal Pill Switcher */}
-              <div className="flex items-center gap-0.5 rounded-full border border-white/20 bg-[#04152D]/78 p-0.5 backdrop-blur-sm sm:gap-1 sm:p-1">
+              <div className="flex items-center gap-0.5 rounded-full border border-white/20 bg-[#04152D]/82 p-0.5 backdrop-blur-sm sm:gap-1 sm:p-1">
                 {PORTAL_WORLDS.map((w, idx) => (
                   <button
                     key={w.id}
                     type="button"
                     onClick={() => setActiveWorldIdx(idx)}
                     style={{ touchAction: 'manipulation' }}
-                    className={`min-h-[22px] whitespace-nowrap rounded-full px-2 font-mono text-[7px] tracking-[0.11em] uppercase transition-colors sm:min-h-[28px] sm:px-3 sm:text-[9px] sm:tracking-[0.14em] ${
+                    className={`min-h-[22px] whitespace-nowrap rounded-full px-2 font-mono text-[7px] tracking-[0.11em] uppercase transition-colors sm:min-h-[26px] sm:px-3 sm:text-[8.5px] sm:tracking-[0.14em] ${
                       idx === activeWorldIdx
                         ? 'bg-white font-medium text-[#04152D]'
                         : 'text-[#CBE7FA]/85 hover:text-white'
@@ -527,14 +527,14 @@ export function GlacierPortalLens({
               </div>
 
               {/* Center Clean World Title & Action */}
-              <div className="my-auto flex flex-col items-center">
-                <span className="font-mono text-[8px] tracking-[0.26em] text-[#9EDBFF] uppercase sm:text-[9.5px]">
+              <div className="my-auto flex flex-col items-center py-1">
+                <span className="font-mono text-[8px] tracking-[0.26em] text-[#9EDBFF] uppercase sm:text-[9px]">
                   ROOM {activeWorld.code}
                 </span>
-                <p className="mt-0.5 font-display text-xl font-bold tracking-[0.06em] text-white uppercase sm:text-3xl">
+                <p className="mt-0.5 font-display text-lg font-bold tracking-[0.06em] text-white uppercase sm:text-2xl">
                   {activeWorld.name}
                 </p>
-                <p className="font-serif text-xs italic text-[#D9EFFC] sm:text-[15px]">
+                <p className="font-serif text-xs italic text-[#E3F3FD] sm:text-sm">
                   {activeWorld.tag}
                 </p>
 
@@ -543,7 +543,7 @@ export function GlacierPortalLens({
                   onClick={() => onJumpToProject(activeWorld.id)}
                   data-cursor="ENTER"
                   style={{ touchAction: 'manipulation' }}
-                  className="mt-2.5 inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-white px-4 py-1 font-mono text-[8.5px] font-medium tracking-[0.18em] text-[#04152D] uppercase shadow-md transition-colors hover:bg-[#9EDBFF] sm:mt-3 sm:min-h-[36px] sm:px-5 sm:text-[9.5px]"
+                  className="mt-2 inline-flex min-h-[30px] items-center gap-1.5 rounded-full bg-white px-4 py-1 font-mono text-[8px] font-medium tracking-[0.18em] text-[#04152D] uppercase shadow-md transition-colors hover:bg-[#9EDBFF] sm:mt-2.5 sm:min-h-[34px] sm:px-5 sm:text-[9px]"
                 >
                   <span>Enter World</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -556,7 +556,7 @@ export function GlacierPortalLens({
                 onClick={handleRefreeze}
                 data-cursor="FREEZE"
                 style={{ touchAction: 'manipulation' }}
-                className="inline-flex min-h-[26px] items-center gap-1.5 rounded-full border border-white/20 bg-[#04152D]/75 px-3 py-0.5 font-mono text-[7.5px] tracking-[0.18em] text-[#CBE7FA] uppercase transition-colors hover:border-white/50 hover:text-white sm:min-h-[30px] sm:text-[8.5px]"
+                className="inline-flex min-h-[24px] items-center gap-1.5 rounded-full border border-white/20 bg-[#04152D]/82 px-3 py-0.5 font-mono text-[7px] tracking-[0.16em] text-[#CBE7FA] uppercase transition-colors hover:border-white/50 hover:text-white sm:min-h-[28px] sm:text-[8px]"
               >
                 <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />
                 <span>Refreeze (My Bad)</span>

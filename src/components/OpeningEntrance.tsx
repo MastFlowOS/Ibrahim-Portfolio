@@ -46,12 +46,12 @@ const PREVIEW_WORLDS = [
   },
 ];
 
-// Measured normalized geometry of the inner gold bezel in hero-portal.jpg (1344 x 756)
+// Exact pixel-measured inner gold bezel geometry in hero-portal.jpg (1344 x 756)
 const IMG_W = 1344;
 const IMG_H = 756;
-const PORTAL_CX = 0.4952;
-const PORTAL_CY = 0.5165;
-const PORTAL_DIAM_H = 0.5;
+const PORTAL_CX = 0.4989;
+const PORTAL_CY = 0.5026;
+const PORTAL_DIAM_H = 0.486;
 
 export function OpeningEntrance({
   entranceReady,
@@ -198,12 +198,50 @@ export function OpeningEntrance({
           <GlacierAtmosphere snowCount={56} tone="dark" />
         </div>
 
-        {/* Clean Lower Editorial Stage — pointer-events-none so it NEVER blocks clicks on the glass */}
-        <div className="nf-hero-copy-block pointer-events-none relative z-20 mx-auto mt-auto w-full max-w-[1480px] px-5 pb-7 pt-6 sm:px-8 sm:pb-9">
-          {/* Quiet, borderless editorial dialogue whisper */}
+        {/* Top-Center High-Contrast Status Pill (Desktop) — Never overlaps icebergs or portal */}
+        <div
+          aria-live="polite"
+          className={`pointer-events-none relative z-20 mx-auto hidden w-full max-w-[1480px] justify-center px-8 pt-[66px] lg:flex ${
+            entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
+          }`}
+        >
+          <div className="inline-flex max-w-[92vw] items-center gap-2.5 rounded-full border border-white/16 bg-[#031024]/82 px-4 py-1.5 shadow-[0_10px_28px_rgba(2,10,24,0.55)] backdrop-blur-md">
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-300 ${
+                portalStatus.tone === 'warn'
+                  ? 'bg-[#E6B26A]'
+                  : portalStatus.tone === 'open'
+                    ? 'bg-[#8EE0FF]'
+                    : 'bg-[#7BD3FA]'
+              }`}
+              aria-hidden="true"
+            />
+            <span
+              className={`shrink-0 font-mono text-[9.5px] font-medium tracking-[0.22em] uppercase transition-colors duration-300 ${
+                portalStatus.tone === 'warn'
+                  ? 'text-[#E6B26A]'
+                  : portalStatus.tone === 'open'
+                    ? 'text-[#8EE0FF]'
+                    : 'text-[#9EDBFF]'
+              }`}
+            >
+              {portalStatus.badge}
+            </span>
+            <span className="text-white/25" aria-hidden="true">
+              —
+            </span>
+            <span className="truncate font-serif text-[14px] italic text-[#EBF6FF]">
+              {portalStatus.text}
+            </span>
+          </div>
+        </div>
+
+        {/* Clean Lower Editorial Stage — Compact, high-contrast, ZERO overlap with portal */}
+        <div className="nf-hero-copy-block pointer-events-none relative z-20 mx-auto mt-auto w-full max-w-[1480px] px-5 pb-5 pt-4 sm:px-8 sm:pb-7">
+          {/* Mobile-only status whisper (sits cleanly on solid dark #031024 below the mobile portal) */}
           <div
             aria-live="polite"
-            className={`mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 ${
+            className={`mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 lg:hidden ${
               entranceReady ? 'nf-hero-rise-1' : 'opacity-0'
             }`}
           >
@@ -218,7 +256,7 @@ export function OpeningEntrance({
               aria-hidden="true"
             />
             <span
-              className={`font-mono text-[9.5px] font-medium tracking-[0.24em] uppercase transition-colors duration-300 ${
+              className={`font-mono text-[9px] font-medium tracking-[0.22em] uppercase transition-colors duration-300 ${
                 portalStatus.tone === 'warn'
                   ? 'text-[#E6B26A]'
                   : portalStatus.tone === 'open'
@@ -228,39 +266,33 @@ export function OpeningEntrance({
             >
               {portalStatus.badge}
             </span>
-            <span className="text-white/25" aria-hidden="true">
-              —
-            </span>
-            <span className="font-serif text-[15px] italic text-[#DCEFFC] sm:text-[17px]">
+            <span className="font-serif text-[14px] italic text-[#EBF6FF]">
               {portalStatus.text}
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(1.75rem,4.3vw,3.9rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white uppercase">
-            <span className={`block ${entranceReady ? 'nf-hero-rise-1' : 'opacity-0'}`}>
-              WE MAKE THE DIGITAL
+          <h1 className="font-display text-[clamp(1.55rem,5.2vw,2.65rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white uppercase drop-shadow-[0_4px_22px_rgba(3,16,36,0.95)] lg:text-center lg:text-[clamp(1.65rem,2.75vw,2.65rem)]">
+            <span className={`${entranceReady ? 'nf-hero-rise-1' : 'opacity-0'}`}>
+              WE MAKE THE DIGITAL WORLD FEEL{' '}
             </span>
-            <span
-              className={`flex flex-wrap items-baseline gap-x-[0.2em] ${
+            <em
+              className={`font-serif text-[1.15em] font-normal italic tracking-[-0.01em] text-[#9EDBFF] lowercase first-letter:uppercase ${
                 entranceReady ? 'nf-hero-rise-2' : 'opacity-0'
               }`}
             >
-              <span>WORLD FEEL</span>
-              <em className="font-serif text-[1.15em] font-normal italic tracking-[-0.01em] text-[#9EDBFF] lowercase first-letter:uppercase">
-                Different.
-              </em>
-            </span>
+              Different.
+            </em>
           </h1>
 
-          <div className="mt-5 h-px w-full bg-white/14" />
+          <div className="mt-3.5 h-px w-full bg-white/16" />
 
-          <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             {/* Required Studio Descriptor */}
-            <div className={`space-y-1 ${entranceReady ? 'nf-hero-rise-3' : 'opacity-0'}`}>
-              <p className="font-mono text-[10.5px] font-medium tracking-[0.26em] text-white/95 uppercase sm:text-[11px]">
+            <div className={`space-y-0.5 ${entranceReady ? 'nf-hero-rise-3' : 'opacity-0'}`}>
+              <p className="font-mono text-[10px] font-medium tracking-[0.26em] text-white uppercase sm:text-[10.5px]">
                 {STUDIO.descriptorTop}
               </p>
-              <p className="font-mono text-[9.5px] tracking-[0.24em] text-[#9DC0DC] uppercase sm:text-[10px]">
+              <p className="font-mono text-[9px] tracking-[0.22em] text-[#B6D5EC] uppercase sm:text-[9.5px]">
                 {STUDIO.descriptorBottom}
               </p>
             </div>
@@ -270,19 +302,19 @@ export function OpeningEntrance({
               type="button"
               onClick={onEnterExhibition}
               data-cursor="ENTER"
-              className={`pointer-events-auto group inline-flex min-h-[44px] items-center gap-3.5 self-start text-left sm:self-end ${
+              className={`pointer-events-auto group inline-flex min-h-[42px] items-center gap-3 self-start text-left sm:self-auto ${
                 entranceReady ? 'nf-hero-rise-3' : 'opacity-0'
               }`}
             >
               <span className="flex flex-col items-start sm:items-end">
-                <span className="font-mono text-[9.5px] tracking-[0.26em] text-[#9EDBFF] uppercase transition-colors group-hover:text-white">
+                <span className="font-mono text-[9.5px] font-medium tracking-[0.26em] text-[#9EDBFF] uppercase transition-colors group-hover:text-white">
                   SCROLL TO ENTER
                 </span>
-                <span className="font-serif text-sm italic text-[#C5E2F7] transition-colors group-hover:text-white sm:text-[15px]">
+                <span className="font-serif text-sm italic text-[#DCEFFC] transition-colors group-hover:text-white">
                   Explore the three worlds
                 </span>
               </span>
-              <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/22 bg-white/[0.04] transition-colors group-hover:border-[#9EDBFF]">
+              <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-[#031024]/70 transition-colors group-hover:border-[#9EDBFF]">
                 <ArrowDown
                   className="h-3.5 w-3.5 text-white transition-transform duration-300 group-hover:translate-y-0.5"
                   aria-hidden="true"
