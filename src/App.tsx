@@ -48,15 +48,6 @@ export function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
-    const isDesktop = window.innerWidth >= 1024;
-    if (!isDesktop) {
-      return () => {
-        if (raf) window.cancelAnimationFrame(raf);
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onScroll);
-      };
-    }
-
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>('[data-chapter]')
     );
@@ -76,15 +67,15 @@ export function App() {
         if (surface) setIsLightSurface(surface === 'light');
       },
       {
-        rootMargin: '-25% 0px -45% 0px',
+        rootMargin: '-22% 0px -48% 0px',
         threshold: [0.05, 0.2, 0.45, 0.7],
       }
     );
 
     sections.forEach((s) => observer.observe(s));
 
-    // Recalculate GSAP ScrollTrigger positions once fonts settle
-    if (document.fonts?.ready) {
+    // Recalculate GSAP ScrollTrigger positions once fonts settle (desktop only)
+    if (window.innerWidth >= 1024 && document.fonts?.ready) {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
@@ -145,12 +136,11 @@ export function App() {
         />
 
         <WorldBridge
-          fromBg="#CFE9F9"
+          fromBg="#D4ECFA"
           toBg="#1B2520"
-          accentColor="#1B6FA8"
-          textColor="#061A36"
-          marqueeText="ENTERING ROOM 01 · AEGEAN · MEDITERRANEAN DINING ·"
+          accentColor="#E8F4EC"
           nextLabel="ROOM 01 · AEGEAN"
+          darkPill
         />
 
         <AegeanWorld
@@ -161,10 +151,8 @@ export function App() {
         <WorldBridge
           fromBg="#1B2520"
           toBg="#FBF7F0"
-          accentColor="#C63D2F"
-          textColor="#231F1E"
-          marqueeText="ENTERING ROOM 02 · FORNO · WOOD-FIRED CRAFT ·"
-          nextLabel="NEXT ROOM · 02 FORNO"
+          accentColor="#231F1E"
+          nextLabel="ROOM 02 · FORNO"
         />
 
         <FornoWorld
@@ -175,10 +163,8 @@ export function App() {
         <WorldBridge
           fromBg="#FBF7F0"
           toBg="#F7DFE3"
-          accentColor="#9A5824"
-          textColor="#3A1F18"
-          marqueeText="ENTERING ROOM 03 · CRUMB · SCROLL TO BAKE ·"
-          nextLabel="NEXT ROOM · 03 CRUMB"
+          accentColor="#3A1F18"
+          nextLabel="ROOM 03 · CRUMB"
         />
 
         <CrumbWorld
@@ -189,9 +175,7 @@ export function App() {
         <WorldBridge
           fromBg="#EED5C4"
           toBg="#F4FAFF"
-          accentColor="#1B6FA8"
-          textColor="#061A36"
-          marqueeText="RETURNING TO NORTHFRAME · INDEPENDENT DIGITAL STUDIO ·"
+          accentColor="#061A36"
           nextLabel="04 · STUDIO IDENTITY"
         />
 

@@ -91,9 +91,9 @@ export function GlacialCurtain({ onReady }: GlacialCurtainProps) {
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
         {/* Monogram */}
-        <div className="flex h-12 w-12 items-center justify-center border border-[#9EDBFF]/45 bg-[#071E3D]/80">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 19V5L18 19V5" stroke="#F5F9FC" strokeWidth="2" strokeLinecap="square" />
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#9EDBFF]/35 bg-[#071E3D]/75">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19V5L19 19V5" stroke="#F5F9FC" strokeWidth="2.1" strokeLinecap="square" />
           </svg>
         </div>
 

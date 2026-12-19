@@ -438,13 +438,18 @@ export function CrumbWorld({ onExploreLive, onViewDetails }: CrumbWorldProps) {
               </div>
 
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7DFE3]">
-                <img
-                  key={activeDesktop.src}
-                  src={activeDesktop.src}
-                  alt={`CRUMB website screenshot — ${activeDesktop.label}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                />
+                {project.desktopShots.map((shot, idx) => (
+                  <img
+                    key={shot.id}
+                    src={shot.src}
+                    alt={`CRUMB website screenshot — ${shot.label}`}
+                    loading="lazy"
+                    aria-hidden={idx !== desktopIndex}
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      idx === desktopIndex ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+                    }`}
+                  />
+                ))}
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-[#3A1F18]/14 px-4 py-3 text-xs text-[#3A1F18]/80">

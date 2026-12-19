@@ -191,13 +191,18 @@ export function FornoWorld({ onExploreLive, onViewDetails }: FornoWorldProps) {
               </div>
 
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FBF7F0]">
-                <img
-                  key={activeShot.src}
-                  src={activeShot.src}
-                  alt={`FORNO website screenshot — ${activeShot.label}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                />
+                {project.desktopShots.map((shot, idx) => (
+                  <img
+                    key={shot.id}
+                    src={shot.src}
+                    alt={`FORNO website screenshot — ${shot.label}`}
+                    loading="lazy"
+                    aria-hidden={idx !== shotIndex}
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      idx === shotIndex ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+                    }`}
+                  />
+                ))}
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-[#231F1E]/15 px-4 py-3 text-xs text-[#231F1E]/80">
@@ -281,13 +286,20 @@ export function FornoWorld({ onExploreLive, onViewDetails }: FornoWorldProps) {
                   aria-hidden="true"
                   className="absolute inset-0 rounded-full border border-dashed border-[#2E5E44]/40"
                 />
-                <img
-                  key={selectedPie.id}
-                  src={selectedPie.image}
-                  alt={`${selectedPie.name} overhead pizza photography`}
-                  loading="lazy"
-                  className="h-56 w-56 rounded-full object-cover shadow-[0_24px_45px_-20px_rgba(35,31,30,0.45)] transition-transform duration-500 sm:h-64 sm:w-64"
-                />
+                {FORNO_PIES.map((pie, idx) => (
+                  <img
+                    key={pie.id}
+                    src={pie.image}
+                    alt={`${pie.name} overhead pizza photography`}
+                    loading="lazy"
+                    aria-hidden={idx !== selectedPieIndex}
+                    className={`absolute h-56 w-56 rounded-full object-cover shadow-[0_24px_45px_-20px_rgba(35,31,30,0.45)] transition-all duration-500 sm:h-64 sm:w-64 ${
+                      idx === selectedPieIndex
+                        ? 'z-10 rotate-0 scale-100 opacity-100'
+                        : 'pointer-events-none -rotate-6 scale-95 opacity-0'
+                    }`}
+                  />
+                ))}
               </div>
               <span className="mt-3 font-serif text-lg italic text-[#C63D2F]">
                 {selectedPie.italianNote}

@@ -203,15 +203,20 @@ export function AegeanWorld({ onExploreLive, onViewDetails }: AegeanWorldProps) 
                 </div>
               </div>
 
-              {/* Real Screenshot Frame */}
+              {/* Real Screenshot Frame — Pre-stacked for zero-flicker tab switching */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#252A26]">
-                <img
-                  key={activeDesktop.src}
-                  src={activeDesktop.src}
-                  alt={`AEGEAN desktop screenshot — ${activeDesktop.label}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-opacity duration-300"
-                />
+                {project.desktopShots.map((shot, idx) => (
+                  <img
+                    key={shot.id}
+                    src={shot.src}
+                    alt={`AEGEAN desktop screenshot — ${shot.label}`}
+                    loading="lazy"
+                    aria-hidden={idx !== desktopIndex}
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      idx === desktopIndex ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+                    }`}
+                  />
+                ))}
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-[#F4F3ED]/12 px-4 py-3 text-xs text-[#F4F3ED]/75">
@@ -252,13 +257,18 @@ export function AegeanWorld({ onExploreLive, onViewDetails }: AegeanWorldProps) 
               </div>
 
               <div className="relative aspect-[390/844] w-full overflow-hidden border border-[#F4F3ED]/10 bg-[#252A26]">
-                <img
-                  key={activeMobile.src}
-                  src={activeMobile.src}
-                  alt={`AEGEAN mobile screenshot — ${activeMobile.label}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                />
+                {project.mobileShots.map((shot, idx) => (
+                  <img
+                    key={shot.id}
+                    src={shot.src}
+                    alt={`AEGEAN mobile screenshot — ${shot.label}`}
+                    loading="lazy"
+                    aria-hidden={idx !== mobileIndex}
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      idx === mobileIndex ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
             <p className="mt-4 max-w-[300px] text-center text-xs leading-relaxed text-[#F4F3ED]/70 lg:text-right">

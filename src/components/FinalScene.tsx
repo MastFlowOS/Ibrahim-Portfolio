@@ -193,7 +193,7 @@ export function FinalScene({ onBackToTop }: FinalSceneProps) {
             if (e.target === e.currentTarget) setDrawerOpen(false);
           }}
         >
-          <div className="nf-corner-marks w-full max-w-xl border border-[#9EDBFF]/45 bg-[#071E3D] p-6 text-[#F5F9FC] shadow-2xl sm:p-8">
+          <div className="w-full max-w-xl border border-[#9EDBFF]/35 bg-[#071E3D] p-6 text-[#F5F9FC] shadow-2xl sm:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-[#BEE7FF]/16 pb-4">
               <div>
                 <span className="font-mono text-[10px] tracking-[0.26em] text-[#9EDBFF] uppercase">
